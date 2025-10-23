@@ -1,5 +1,5 @@
 {
-  "name": "nfc-reader",
+  "name": "capacitor-nfc-reader",
   "version": "0.0.1",
   "description": "This plugin used to support newest nfc in android",
   "main": "dist/plugin.cjs.js",
