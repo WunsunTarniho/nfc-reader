@@ -64,6 +64,7 @@ public class NFCReader extends Plugin {
         // Filter Intent for NFC
         IntentFilter[] filters = new IntentFilter[]{
             new IntentFilter(NfcAdapter.ACTION_NDEF_DISCOVERED),
+            new IntentFilter(NfcAdapter.ACTION_TECH_DISCOVERED),
             new IntentFilter(NfcAdapter.ACTION_TAG_DISCOVERED),
         };
 
@@ -113,6 +114,7 @@ public class NFCReader extends Plugin {
         Log.d("NFC_DEBUG", "Action: " + action);
         
         if (!NfcAdapter.ACTION_NDEF_DISCOVERED.equals(action) && 
+            !NfcAdapter.ACTION_TECH_DISCOVERED.equals(action) &&
             !NfcAdapter.ACTION_TAG_DISCOVERED.equals(action)) {
             Log.d("NFC_DEBUG", "Not an NFC intent, ignoring");
             return;
@@ -141,21 +143,16 @@ public class NFCReader extends Plugin {
         }
         
         // Determine which action to process
-        boolean shouldProcess = false;
+        boolean shouldProcess = true;
         
         if (NfcAdapter.ACTION_NDEF_DISCOVERED.equals(action)) {
             Log.d("NFC_DEBUG", "Processing NDEF discovered tag");
-            shouldProcess = true;
         } 
+        else if (NfcAdapter.ACTION_TECH_DISCOVERED.equals(action)) {
+            Log.d("NFC_DEBUG", "Processing TECH discovered tag");
+        }
         else if (NfcAdapter.ACTION_TAG_DISCOVERED.equals(action)) {
-            Ndef ndef = Ndef.get(tag);
-            if (ndef == null) {
-                Log.d("NFC_DEBUG", "Processing non-NDEF tag");
-                shouldProcess = true;
-            } else {
-                Log.d("NFC_DEBUG", "Skipping TAG_DISCOVERED for NDEF tag, waiting for NDEF_DISCOVERED");
-                shouldProcess = false;
-            }
+            Log.d("NFC_DEBUG", "Processing TAG discovered tag");
         }
         
         if (shouldProcess) {
